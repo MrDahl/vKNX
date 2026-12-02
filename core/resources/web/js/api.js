@@ -58,6 +58,8 @@ export const api = {
   updateInstall: asset => req('/api/update/install?' + q({ asset }), { method: 'POST' }),
   updateStatus: () => req('/api/update/status'),
   saveLine: v => req('/api/settings?' + q({ line: v }), { method: 'POST' }),
+  check: auto => req('/api/check' + (auto ? '?auto=1' : '')),
+  saveStartupCheck: v => req('/api/settings?' + q({ startupCheck: String(v) }), { method: 'POST' }),
   saveDiscovery: v => req('/api/settings?' + q({ discovery: String(v) }), { method: 'POST' }),
   saveRouting: v => req('/api/settings?' + q({ routing: String(v) }), { method: 'POST' }),
   restart: () => req('/api/restart', { method: 'POST' }),

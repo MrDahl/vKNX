@@ -30,11 +30,20 @@ public final class WebUi {
 	private org.vknx.app.Settings settings;
 	private boolean supervised;
 	private String iface = "";
+	private int knxPort = 3671;
+	private java.nio.file.Path dataDir = java.nio.file.Path.of(".");
+	private final java.util.concurrent.atomic.AtomicBoolean checkShown = new java.util.concurrent.atomic.AtomicBoolean();
 	private org.vknx.sim.Subnet net;
 	private final long started = System.currentTimeMillis();
 
 	/** Lets the UI report what the KNXnet/IP server can verify (server state, tunnels, last IP frame). */
 	public void setNet(final org.vknx.sim.Subnet n) { net = n; }
+
+	/** What the start-up check needs to know: the KNXnet/IP port and the data folder. */
+	public void setCheckContext(final int port, final java.nio.file.Path dir) {
+		knxPort = port;
+		dataDir = dir;
+	}
 
 	public WebUi(final int port, final DeviceRegistry registry, final EventLog log) throws IOException {
 		this.registry = registry;
@@ -56,6 +65,7 @@ public final class WebUi {
 		server.createContext("/api/catalog", this::catalog);
 		server.createContext("/api/plan", this::plan);
 		server.createContext("/api/settings", this::settingsEndpoint);
+		server.createContext("/api/check", this::startupCheck);
 		server.createContext("/api/restart", this::restartEndpoint);
 		server.createContext("/api/shutdown", ex -> {
 			if (!supervised || !"POST".equals(ex.getRequestMethod())) {
@@ -412,7 +422,10 @@ public final class WebUi {
 		try {
 			final String routing = param(ex.getRequestURI(), "routing", "");
 			final String discovery = param(ex.getRequestURI(), "discovery", "");
-			if (!discovery.isEmpty())
+			final String startupCheck = param(ex.getRequestURI(), "startupCheck", "");
+			if (!startupCheck.isEmpty())
+				settings.setStartupCheckEvery(Boolean.parseBoolean(startupCheck));
+			else if (!discovery.isEmpty())
 				settings.setAutoDiscovery(Boolean.parseBoolean(discovery));
 			else if (!routing.isEmpty())
 				settings.setLineRouting(Boolean.parseBoolean(routing));
@@ -423,6 +436,16 @@ public final class WebUi {
 		catch (final Exception e) {
 			send(ex, 400, "text/plain", utf8(String.valueOf(e.getMessage())));
 		}
+	}
+
+	/** Runs the start-up check. With auto=1 (the check the page starts by itself) it counts as shown, so it is not started again. */
+	private void startupCheck(final HttpExchange ex) throws IOException {
+		if ("1".equals(param(ex.getRequestURI(), "auto", "")) && checkShown.compareAndSet(false, true) && settings != null)
+			try {
+				settings.markStartupCheckDone();
+			}
+			catch (final IOException ignore) {}
+		send(ex, 200, "application/json; charset=utf-8", utf8(org.vknx.app.StartupCheck.json(org.vknx.app.StartupCheck.run(dataDir, knxPort))));
 	}
 
 	private void restartEndpoint(final HttpExchange ex) throws IOException {
@@ -574,6 +597,8 @@ public final class WebUi {
 		final var sb = new StringBuilder("{\"version\":" + q(org.vknx.app.Version.current()) + ",\"line\":" + q(settings == null ? "1.1" : settings.line())
 				+ ",\"routing\":" + (settings == null || settings.lineRouting())
 				+ ",\"discovery\":" + (settings != null && settings.autoDiscovery())
+				+ ",\"checkEvery\":" + (settings != null && settings.startupCheckEvery())
+				+ ",\"checkOnStart\":" + (settings != null && settings.startupCheckDue() && !checkShown.get())
 				+ ",\"uplink\":" + q(net == null ? "" : net.topology().uplinkLine().toString()) + ",\"iface\":" + q(iface) + ",\"supervised\":" + supervised + ",\"started\":" + started
 				+ ",\"plan\":" + hasPlan() + ",\"plans\":" + planFloors() + ",\"now\":" + System.currentTimeMillis() + ",\"link\":" + linkJson() + ",\"devices\":[");
 		boolean first = true;

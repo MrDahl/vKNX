@@ -133,6 +133,7 @@ public final class Main {
 
 		final var ui = new WebUi(web, registry, log);
 		ui.configure(settings, supervised, settings.line() + ".241");
+		ui.setCheckContext(port, dir);
 		ui.setNet(net);
 		ui.start();
 		System.out.println();

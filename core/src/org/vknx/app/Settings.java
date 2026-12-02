@@ -78,6 +78,24 @@ public final class Settings {
 		applyDiscovery();
 	}
 
+	/** Run the start-up check at every start (default off). It always runs at the very first start. */
+	public boolean startupCheckEvery() { return "true".equals(p.getProperty("startupCheckEvery", "false")); }
+
+	public void setStartupCheckEvery(final boolean on) throws IOException {
+		p.setProperty("startupCheckEvery", String.valueOf(on));
+		save();
+	}
+
+	/** Whether the check is due at this start: every time if switched on, otherwise only until it has been shown once. */
+	public boolean startupCheckDue() { return startupCheckEvery() || !"true".equals(p.getProperty("startupCheckDone", "false")); }
+
+	public void markStartupCheckDone() throws IOException {
+		if (!"true".equals(p.getProperty("startupCheckDone"))) {
+			p.setProperty("startupCheckDone", "true");
+			save();
+		}
+	}
+
 	/** Hands the setting to the patched Calimero server, which reads it at every search request (no restart needed). */
 	public void applyDiscovery() {
 		System.setProperty("vknx.localDiscoveryOnly", String.valueOf(!autoDiscovery()));

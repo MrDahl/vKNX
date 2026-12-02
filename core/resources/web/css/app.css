@@ -882,3 +882,12 @@ a:hover { color: var(--accent-hover); }
 .bp-foot .bm-prog { padding: .22rem .8rem; }
 .floor-menu .menu { right: auto; left: 0; }
 .floor-menu button .ic:last-child { transform: rotate(90deg); }
+
+/* Start-up check */
+.sc-summary { margin: 0 0 .6rem; font-weight: 600; }
+.sc-list { display: grid; gap: .5rem; margin-bottom: .8rem; }
+.sc-item { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem .7rem; border-radius: .5rem; background: var(--surface-2, rgba(128,128,128,.1)); }
+.sc-item .ic { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .1rem; }
+.sc-item.ok .ic { color: var(--ok); } .sc-item.warn .ic { color: var(--warn); } .sc-item.fail .ic { color: var(--danger); }
+.sc-item.fail { background: var(--danger-soft); } .sc-item.warn { background: var(--warn-soft); }
+.sc-every { display: flex; gap: .5rem; align-items: center; margin-top: .4rem; }

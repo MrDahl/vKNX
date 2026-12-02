@@ -1,3 +1,4 @@
+import { showStartupCheck } from './startupcheck.js';
 import { h, icon, setText, setCls } from './util.js';
 import { api, conn } from './api.js';
 import { S, on, emit, navigate, hooks } from './bus.js';
@@ -71,10 +72,12 @@ on('conn', ev => {
 });
 
 // ----- polling -----
+let checkAsked = false;
 function ingest(state) {
   const restarted = S.state && S.state.started !== state.started;
   if (restarted) { S.telegrams = []; S.devlog = []; S.since = 0; S.monCutoff = 0; }
   S.state = state;
+  if (state.checkOnStart && !checkAsked) { checkAsked = true; showStartupCheck(true); }
   emit('state');
   header();
 }
