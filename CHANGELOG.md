@@ -5,6 +5,10 @@ The text under each version is also shown as the release notes on GitHub and in 
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-02
+
+No product changed. A start-up check for new installations.
+
 ### Added
 - **Start-up check.** The first time vKNX starts, it checks that the computer is ready for ETS and shows the result: the engine, whether vKNX can save its data, whether there is a network connection, and the main test, a KNXnet/IP search on every network adapter, the same as ETS does, to see that vKNX answers. Problems come with a plain explanation (no network, port or firewall). The result can be copied to send to the teacher. It does not run again by itself; Settings → Connection → Start-up check runs it on demand, and a switch makes it run at every start.
 
