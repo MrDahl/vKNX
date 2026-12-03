@@ -891,3 +891,10 @@ a:hover { color: var(--accent-hover); }
 .sc-item.ok .ic { color: var(--ok); } .sc-item.warn .ic { color: var(--warn); } .sc-item.fail .ic { color: var(--danger); }
 .sc-item.fail { background: var(--danger-soft); } .sc-item.warn { background: var(--warn-soft); }
 .sc-every { display: flex; gap: .5rem; align-items: center; margin-top: .4rem; }
+
+/* Select several devices */
+.selbar { display: flex; gap: .6rem; align-items: center; padding: .5rem .85rem; border-bottom: 1px solid var(--border); background: var(--surface-2); flex-wrap: wrap; }
+.selbar .selall { display: flex; gap: .4rem; align-items: center; }
+.row-check { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; }
+.row-check[hidden] { display: none; }
+.list.selecting .row-rename { display: none; }

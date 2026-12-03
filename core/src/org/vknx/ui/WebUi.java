@@ -220,7 +220,7 @@ public final class WebUi {
 	/**
 	 * GET /api/data: what vKNX keeps in its data directory (logs, state backups, floor plan, device state) with sizes.
 	 * POST /api/data/clear?what=logs|backups|plan|installation: removes that part. "installation" resets every device to
-	 * factory state (and with plan=1 also removes the floor plan); it also clears logs and backups.
+	 * factory state (with devices=1 it removes them, with plan=1 it also removes the floor plan); it also clears logs and backups.
 	 */
 	private void dataEndpoint(final HttpExchange ex) throws IOException {
 		final var dir = registry.dir();
@@ -248,6 +248,9 @@ public final class WebUi {
 				case "backups" -> freed = org.vknx.app.DataFiles.deleteBackups(dir, 0);
 				case "plan" -> freed = org.vknx.app.DataFiles.clearPlan(dir);
 				case "installation" -> {
+					if ("1".equals(param(ex.getRequestURI(), "devices", ""))) // an empty installation: take the devices away too
+						for (final var d : new java.util.ArrayList<>(devices))
+							registry.remove(d.name());
 					registry.resetAll();
 					freed += org.vknx.app.DataFiles.deleteBackups(dir, 0);
 					if ("1".equals(param(ex.getRequestURI(), "plan", "")))

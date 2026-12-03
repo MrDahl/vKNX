@@ -74,17 +74,20 @@ function dataSection() {
     };
     box.replaceChildren(h('table.tbl', h('tbody', items.map(row))),
       h('div', { style: 'margin-top:.8rem' }, h('button.btn.danger', { onclick: newInstallation }, icon('restart'), 'Start a new installation…')),
-      h('p.hint', 'Resets every device to factory state and clears the logs and backups. The devices stay, with their names and lines. Use it when you start a new ETS project.'));
+      h('p.hint', 'Resets every device to factory state and clears the logs and backups. The devices stay, with their names and lines, unless you choose to remove them too. Use it when you start a new ETS project.'));
   }
   async function newInstallation() {
     const plan = h('input', { type: 'checkbox', id: 'ni-plan' });
+    const devs = h('input', { type: 'checkbox', id: 'ni-devs' });
     const msg = h('div', h('p', 'This resets every virtual device to factory state:'),
       h('ul', h('li', 'addresses and downloaded applications are gone (download them again from ETS),'),
         h('li', 'secure devices get a new factory key (FDSK) and a new certificate, so they must be added again in ETS,'),
         h('li', 'logs and device backups are deleted.')),
+      h('p.hint', 'To remove only some devices, select them in Installation → Devices.'),
+      h('label', { style: 'display:flex;gap:.5rem;align-items:center' }, devs, 'Also remove all devices (start with an empty installation)'),
       h('label', { style: 'display:flex;gap:.5rem;align-items:center' }, plan, 'Also remove the floor plan and icons'));
     if (!await confirmDialog({ title: 'Start a new installation?', message: msg, confirmLabel: 'Reset all devices', danger: true })) return;
-    try { await api.dataClear('installation', plan.checked ? { plan: '1' } : {}); toast('New installation ready. All devices are in factory state.'); setTimeout(() => location.reload(), 600); }
+    try { await api.dataClear('installation', { ...(plan.checked ? { plan: '1' } : {}), ...(devs.checked ? { devices: '1' } : {}) }); if (devs.checked) await api.saveIcons({ v: 1, icons: {} }); toast(devs.checked ? 'New installation ready. All devices were removed.' : 'New installation ready. All devices are in factory state.'); setTimeout(() => location.reload(), 600); }
     catch (e) { toast('Could not start a new installation: ' + e.message); }
   }
   load();

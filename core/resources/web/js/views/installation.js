@@ -2,9 +2,12 @@ import { h, icon, setText, setCls, setAttr, syncKeyed } from '../util.js';
 import { S, on, selectDevice, hooks } from '../bus.js';
 import { productOf, statusOf } from '../devinfo.js';
 import { createDetail, renameDevice } from '../detail.js';
+import { api } from '../api.js';
+import { confirmDialog, toast } from '../dialogs.js';
+import { operate } from '../cards.js';
 import { openAddDevice } from '../addDevice.js';
 import { renderGuide, createStatusStrip, createTopologyDiagram, openEtsMessages } from '../guide.js';
-import { paintIcon } from '../iconStore.js';
+import { paintIcon, forgetIconsOf } from '../iconStore.js';
 
 export function createInstallation() {
   const root = h('div.view'); const split = h('div.split'); const strip = createStatusStrip(); const diagram = createTopologyDiagram();
@@ -17,10 +20,34 @@ export function createInstallation() {
   const modeSeg = h('div.segmented.full', { role: 'group', 'aria-label': 'Device view' }, modeBtns.list, modeBtns.topology);
   hooks.showTopology = () => { mode = 'topology'; update(); };
   const count = h('span.hint');
+  // selecting several devices (to remove them in one go)
+  let selecting = false; const picked = new Set();
+  const selectBtn = h('button.btn', { type: 'button', title: 'Select several devices, for example to remove them', onclick: () => setSelecting(!selecting) }, icon('check'), 'Select');
+  const allBox = h('input', { type: 'checkbox', 'aria-label': 'Select all shown devices', onchange: e => { for (const d of shownNow()) e.target.checked ? picked.add(d.name) : picked.delete(d.name); update(); } });
+  const pickedText = h('span.grow.hint');
+  const removeBtn = h('button.btn.danger', { type: 'button', onclick: removeSelected }, icon('trash'), 'Remove…');
+  const selbar = h('div.selbar', { hidden: true }, h('label.selall', allBox, 'All'), pickedText, removeBtn, h('button.btn', { type: 'button', onclick: () => setSelecting(false) }, 'Done'));
+  let shown = [];
+  const shownNow = () => shown;
+  function setSelecting(on) { selecting = on; if (!on) picked.clear(); update(); }
+  function activate(name) { if (!selecting) { selectDevice(name); return; } picked.has(name) ? picked.delete(name) : picked.add(name); update(); }
+  async function removeSelected() {
+    const names = [...picked]; if (!names.length) return;
+    const list = h('ul', ...names.slice(0, 10).map(n => h('li', n)), names.length > 10 ? h('li', `and ${names.length - 10} more`) : null);
+    const ok = await confirmDialog({ title: `Remove ${names.length} device${names.length === 1 ? '' : 's'}`, danger: true, confirmLabel: `Remove ${names.length} device${names.length === 1 ? '' : 's'}`,
+      message: h('div', h('p', 'Their addresses, downloaded applications and saved states are deleted, and ETS will see the devices disappear from the lines. This cannot be undone.'), list) });
+    if (!ok) return;
+    let done = 0;
+    const fine = await operate(`Removing ${names.length} devices`, async () => { for (const n of names) { await api.remove(n); done++; forgetIconsOf(n); } });
+    if (fine) toast(`${done} device${done === 1 ? ' was' : 's were'} removed.`, 'ok');
+    picked.clear(); if (fine) selecting = false;
+    if (S.selected && names.includes(S.selected)) selectDevice(null, { drawer: false });
+    await hooks.refresh(); update();
+  }
   const empty = h('div.empty', icon('devices'), h('div', 'No devices yet.'), h('div.hint', 'Use "Add device" to create one from the catalogue.'));
   split.append(
     h('section.panel.list-panel', h('div.list-tools', h('label.search', icon('search'), search),
-      h('button.btn.primary', { onclick: openAddDevice }, icon('plus'), 'Add device'), modeSeg), list, tree, h('div', { style: 'padding:.5rem .85rem;border-top:1px solid var(--border)' }, count)));
+      h('button.btn.primary', { onclick: openAddDevice }, icon('plus'), 'Add device'), selectBtn, modeSeg), selbar, list, tree, h('div', { style: 'padding:.5rem .85rem;border-top:1px solid var(--border)' }, count)));
   const overviewDiagram = createTopologyDiagram();
   const ov = h('div.overview'); let ovSig = '';
   const overview = { el: ov, update() {
@@ -64,8 +91,9 @@ export function createInstallation() {
 
   function create(d) {
     const info = productOf(d);
-    const b = h('div.row', { role: 'listitem', onclick: () => selectDevice(d.name) },
-      h('button.row-main', { type: 'button', onclick: () => selectDevice(d.name) },
+    const b = h('div.row', { role: 'listitem', onclick: () => activate(d.name) },
+      h('input.row-check', { type: 'checkbox', tabindex: '-1', 'aria-label': `Select ${d.name}`, onclick: ev => ev.stopPropagation(), onchange: () => activate(d.name) }),
+      h('button.row-main', { type: 'button', onclick: ev => { ev.stopPropagation(); activate(d.name); } },
         h('div.ico', icon(info.icon)),
         h('div.grow', h('div.name.ellipsis', d.name), h('div.sub.ellipsis', info.title)),
         h('div', { style: 'text-align:right' }, h('div.mono.addr'), h('span.chip.st'))),
@@ -79,7 +107,8 @@ export function createInstallation() {
     setText(el.querySelector('.addr'), d.unassigned ? '–' : d.address);
     const chip = el.querySelector('.st');
     setText(chip, d.programming ? 'Programming' : st.label); chip.className = 'chip st ' + (d.programming ? 'prog' : st.cls);
-    setAttr(el, 'aria-current', S.selected === d.name ? 'true' : null);
+    setAttr(el, 'aria-current', S.selected === d.name && !selecting ? 'true' : null);
+    const chk = el.querySelector('.row-check'); chk.hidden = !selecting; chk.checked = picked.has(d.name);
     setCls(el, 'hl', !!S.gaSel && (d.assoc || []).some(a => a.ga === S.gaSel));
   }
 
@@ -112,7 +141,13 @@ export function createInstallation() {
   function update() {
     const ds = S.state?.devices || [];
     const q = search.value.trim().toLowerCase();
-    const shown = ds.filter(d => matches(d, q));
+    shown = ds.filter(d => matches(d, q));
+    for (const n of [...picked]) if (!ds.some(d => d.name === n)) picked.delete(n);
+    if (mode === 'topology' && selecting) { selecting = false; picked.clear(); }
+    selectBtn.hidden = mode === 'topology' || !ds.length; selbar.hidden = !selecting; setCls(list, 'selecting', selecting);
+    setAttr(selectBtn, 'aria-pressed', String(selecting));
+    allBox.checked = shown.length > 0 && shown.every(d => picked.has(d.name)); allBox.indeterminate = !allBox.checked && picked.size > 0;
+    setText(pickedText, picked.size ? `${picked.size} selected` : 'Select devices'); removeBtn.disabled = !picked.size;
     tree.hidden = mode !== 'topology'; list.hidden = mode === 'topology'; for (const [k, b] of Object.entries(modeBtns)) setAttr(b, 'aria-pressed', String(mode === k));
     if (mode === 'topology') renderTree(shown);
     syncKeyed(list, shown, d => d.name, create, updRow);

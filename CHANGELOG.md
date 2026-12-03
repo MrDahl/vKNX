@@ -5,6 +5,10 @@ The text under each version is also shown as the release notes on GitHub and in 
 
 ## [Unreleased]
 
+### Added
+- **Select several devices and remove them in one go.** Installation → Devices has a Select button: tick the devices (or All), then Remove. The single-device Undo does not apply to this.
+- **Start a new installation can remove all devices too.** A new option in Settings → Maintenance → Start a new installation empties the installation instead of only resetting the devices to factory state.
+
 ## [0.17.3] - 2026-12-02
 
 No product changed. A start-up check for new installations.
