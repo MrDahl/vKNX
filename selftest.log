@@ -1,0 +1,1158 @@
+Dec 03, 2026 9:05:33 AM io.calimero.device.KnxDeviceServiceLogic setDeviceAddress
+INFO: set new device address 1.1.2 (old 15.15.255)
+Dec 03, 2026 9:05:38 AM io.calimero.mgmt.TransportLayerImpl handleConnected
+WARNING: destination 0.2.255 (TL 15.15.255) connectionless, no verify mode: recreate for conn-oriented
+Dec 03, 2026 9:05:38 AM io.calimero.device.KnxDeviceServiceLogic restart
+INFO: received request for basic restart
+PASS  only the device in programming mode answers; ETS-style address sequence works
+PASS  actuator took address 1.1.2
+PASS  push button kept factory address
+PASS  actuator left programming mode after the sequence (restart)
+Dec 03, 2026 9:05:49 AM io.calimero.device.KnxDeviceServiceLogic setDeviceAddress
+INFO: set new device address 1.1.1 (old 15.15.255)
+Dec 03, 2026 9:05:54 AM io.calimero.mgmt.TransportLayerImpl handleConnected
+WARNING: destination 0.2.255 (TL 15.15.255) connectionless, no verify mode: recreate for conn-oriented
+Dec 03, 2026 9:05:54 AM io.calimero.device.KnxDeviceServiceLogic restart
+INFO: received request for basic restart
+PASS  second address sequence on the button
+PASS  push button took address 1.1.1
+PASS  actuator address unchanged by second assignment
+Dec 03, 2026 9:06:00 AM io.calimero.mgmt.TransportLayerImpl handleConnected
+WARNING: destination 0.2.255 (TL 15.15.255) connectionless, no verify mode: recreate for conn-oriented
+PASS  device descriptor is 0x07B0 (System B)
+PASS  unprogrammed actuator ignores GroupValueWrite
+Dec 03, 2026 9:06:01 AM io.calimero.device.KnxDeviceServiceLogic restart
+INFO: received request for basic restart
+Dec 03, 2026 9:06:07 AM io.calimero.device.KnxDeviceServiceLogic restart
+INFO: received request for basic restart
+PASS  actuator application loaded
+PASS  push button application loaded
+PASS  device reports the last ETS action as a finished full download
+PASS  address assignment was recorded as an ETS action before (and the download replaced it)
+PASS  button press switches lamp on (via bus, from 1.1.1)
+PASS  telegram on the bus came from 1.1.1 to 1/0/1
+PASS  second press (toggle; status followed) switches lamp off
+PASS  status telegram sent by actuator from 1.1.2 to 1/0/2
+Dec 03, 2026 9:06:13 AM io.calimero.device.KnxDeviceServiceLogic restart
+INFO: received request for basic restart
+PASS  inverted relay logic: ON telegram now opens the relay (lamp off)
+PASS  inverted relay logic: OFF telegram closes the relay (lamp on)
+  (download to 1.1.2 retried after: 1.1.2 disconnected while awaiting ACK)
+Dec 03, 2026 9:06:23 AM io.calimero.device.ManagementServiceNotifier send
+WARNING: 1.1.2->0.2.255 A_MemoryExtended.write-response 71 fc 00 00 10 46: 0.2.255 disconnected while awaiting ACK, destination 0.2.255 (TL 15.15.255) Destroyed
+Dec 03, 2026 9:06:38 AM io.calimero.mgmt.TransportLayerImpl handleConnected
+WARNING: destination 0.2.255 (TL 15.15.255) connectionless, no verify mode: recreate for conn-oriented
+  (download to 1.1.2 retried after: 1.1.2 disconnected while awaiting ACK)
+Dec 03, 2026 9:06:38 AM io.calimero.device.ManagementServiceNotifier send
+WARNING: cannot respond with A_Property.response, destination 0.2.255 (TL 15.15.255) Destroyed
+io.calimero.mgmt.KNXDisconnectException: 1.1.2 disconnected while awaiting ACK
+	at io.calimero.core/io.calimero.mgmt.TransportLayerImpl.waitForAck(TransportLayerImpl.java:544)
+	at io.calimero.core/io.calimero.mgmt.TransportLayerImpl.sendData(TransportLayerImpl.java:360)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.send(ManagementClientImpl.java:1640)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.send(ManagementClientImpl.java:1386)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.sendWait(ManagementClientImpl.java:1475)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.sendWait(ManagementClientImpl.java:1649)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.writeMemoryExt(ManagementClientImpl.java:1252)
+	at io.calimero.core/io.calimero.mgmt.ManagementClientImpl.writeMemory(ManagementClientImpl.java:1220)
+	at org.vknx/org.vknx.SelfTest$EtsLikeClient.downloadSegment(SelfTest.java:163)
+	at org.vknx/org.vknx.SelfTest$EtsLikeClient.downloadAllOnce(SelfTest.java:241)
+	at org.vknx/org.vknx.SelfTest$EtsLikeClient.downloadAll(SelfTest.java:216)
+	at org.vknx/org.vknx.SelfTest.main(SelfTest.java:347)
+---- trace ----
+   506 pb [device] created vKNX Push Button 4-fold (factory state), address 15.15.255
+   522 sa [device] created vKNX Switch Actuator 8-fold (factory state), address 15.15.255
+   531 sa [programming] programming button pressed: programming mode ON
+   569 sa [mgmt] A_IndividualAddress_Read -> answering (programming mode)
+   569 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.read               tpdu=0100
+   571 BUS device -> bus   15.15.255 -> 0/0/0     A_IndAddr.response           tpdu=0140
+   608 pb [mgmt] A_IndividualAddress_Read -> silent (not in programming mode)
+  5571 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.write              tpdu=00c01102
+  5572 sa [mgmt] A_IndividualAddress_Write 1.1.2 accepted (programming mode on)
+  5572 pb [mgmt] A_IndividualAddress_Write 1.1.2 ignored: not in programming mode
+  5772 pb [mgmt] A_IndividualAddress_Read -> silent (not in programming mode)
+  5773 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.read               tpdu=0100
+  5773 sa [mgmt] A_IndividualAddress_Read -> answering (programming mode)
+  5773 BUS device -> bus   1.1.2     -> 0/0/0     A_IndAddr.response           tpdu=0140
+ 10775 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 10776 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 10777 BUS device -> bus   0.2.255   -> 1.1.2     A_Device-desc.read           tpdu=4300
+ 10777 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 10777 BUS device -> bus   1.1.2     -> 0.2.255   A_Device-desc.response       tpdu=434007b0
+ 10777 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 10778 BUS device -> bus   0.2.255   -> 1.1.2     A_Restart                    tpdu=4780
+ 10779 sa [mgmt] A_Restart (basic restart)
+ 16778 BUS device -> bus   1.1.2     -> 0.2.255   T_Disconnect                 tpdu=81
+ 16779 pb [programming] programming button pressed: programming mode ON
+ 16780 pb [mgmt] A_IndividualAddress_Read -> answering (programming mode)
+ 16780 sa [mgmt] A_IndividualAddress_Read -> silent (not in programming mode)
+ 16780 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.read               tpdu=0100
+ 16780 BUS device -> bus   15.15.255 -> 0/0/0     A_IndAddr.response           tpdu=0140
+ 21780 pb [mgmt] A_IndividualAddress_Write 1.1.1 accepted (programming mode on)
+ 21780 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.write              tpdu=00c01101
+ 21780 sa [mgmt] A_IndividualAddress_Write 1.1.1 ignored: not in programming mode
+ 21981 pb [mgmt] A_IndividualAddress_Read -> answering (programming mode)
+ 21983 sa [mgmt] A_IndividualAddress_Read -> silent (not in programming mode)
+ 21983 BUS device -> bus   1.1.1     -> 0/0/0     A_IndAddr.response           tpdu=0140
+ 21983 BUS device -> bus   0.2.255   -> 0/0/0     A_IndAddr.read               tpdu=0100
+ 26986 BUS device -> bus   0.2.255   -> 1.1.1     T_Connect                    tpdu=80
+ 26986 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c2
+ 26987 BUS device -> bus   0.2.255   -> 1.1.1     A_Device-desc.read           tpdu=4300
+ 26987 BUS device -> bus   1.1.1     -> 0.2.255   A_Device-desc.response       tpdu=434007b0
+ 26987 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c2
+ 26987 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c6
+ 26987 BUS device -> bus   0.2.255   -> 1.1.1     A_Restart                    tpdu=4780
+ 26987 pb [mgmt] A_Restart (basic restart)
+ 32988 BUS device -> bus   1.1.1     -> 0.2.255   T_Disconnect                 tpdu=81
+ 32988 BUS device -> bus   0.2.255   -> 1.1.1     T_Disconnect                 tpdu=81
+ 32990 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 32990 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 32990 BUS device -> bus   0.2.255   -> 1.1.2     A_Device-desc.read           tpdu=4300
+ 32990 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 32990 BUS device -> bus   1.1.2     -> 0.2.255   A_Device-desc.response       tpdu=434007b0
+ 32991 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 32993 pb [rx] GroupValueWrite 0.2.255 -> 1/0/1 [01]: ignored, no application program loaded
+ 32993 sa [rx] GroupValueWrite 0.2.255 -> 1/0/1 [01]: ignored, no application program loaded
+ 32993 BUS device -> bus   0.2.255   -> 1/0/1     GroupValueWrite              tpdu=0081
+ 33301 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 33302 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 33302 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d70405100104
+ 33302 sa [download] load event UNLOAD for application
+ 33303 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 33303 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60405100100
+ 33303 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 33303 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=47d70405100101
+ 33303 sa [download] load event START_LOADING for application (obj 4)
+ 33304 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 33304 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60405100102
+ 33304 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 33304 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd704051001030b000000e10100
+ 33304 sa [download] load event ADDITIONAL_LOAD_CONTROLS for application: 030b000000e10100
+ 33305 sa [download] relative allocation obj 4: 225 bytes at 0x1000 (initialised)
+ 33305 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 33305 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60405100102
+ 33306 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 33306 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd504071001
+ 33307 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 33307 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd60407100100001000
+ 33309 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 33309 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d500591001
+ 33309 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 33310 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60059100100000000000000005d5e
+ 33310 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 33310 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a00100080004f75747075742031
+ 33311 sa [download] memory write 0x001000, 10 bytes -> ok
+ 33311 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 33311 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc00001000
+ 33312 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 33312 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a00100a00000000000000000000
+ 33312 sa [download] memory write 0x00100A, 10 bytes -> ok
+ 33312 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 33312 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc0000100a
+ 33312 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 33312 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a00101480004f75747075742032
+ 33313 sa [download] memory write 0x001014, 10 bytes -> ok
+ 33313 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 33313 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc00001014
+ 33313 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 33313 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a00101e00000000000000000000
+ 33313 sa [download] memory write 0x00101E, 10 bytes -> ok
+ 33314 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 33314 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc0000101e
+ 33314 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 33314 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a00102880004f75747075742033
+ 33314 sa [download] memory write 0x001028, 10 bytes -> ok
+ 33314 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 33314 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc00001028
+ 33314 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 33315 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a00103200000000000000000000
+ 33315 sa [download] memory write 0x001032, 10 bytes -> ok
+ 33315 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 33315 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00001032
+ 33315 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 33315 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb0a00103c80004f75747075742034
+ 33315 sa [download] memory write 0x00103C, 10 bytes -> ok
+ 33315 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 33315 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc0000103c
+ 33316 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 33316 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000000
+ 33316 sa [download] memory write 0x001046, 10 bytes -> ok
+ 33316 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 33316 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=71fc00001046
+ 33316 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 33316 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=75fb0a00105080004f75747075742035
+ 33316 sa [download] memory write 0x001050, 10 bytes -> ok
+ 33316 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 33316 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=75fc00001050
+ 33316 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=79fb0a00105a00000000000000000000
+ 33317 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 33317 sa [download] memory write 0x00105A, 10 bytes -> ok
+ 33317 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 33317 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=79fc0000105a
+ 33317 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 33317 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=7dfb0a00106480004f75747075742036
+ 33317 sa [download] memory write 0x001064, 10 bytes -> ok
+ 33317 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 33317 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=7dfc00001064
+ 33317 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 33318 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=41fb0a00106e00000000000000000000
+ 33318 sa [download] memory write 0x00106E, 10 bytes -> ok
+ 33318 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 33318 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=41fc0000106e
+ 33318 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 33318 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=45fb0a00107880004f75747075742037
+ 33318 sa [download] memory write 0x001078, 10 bytes -> ok
+ 33318 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 33318 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00001078
+ 33319 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 33319 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=49fb0a00108200000000000000000000
+ 33319 sa [download] memory write 0x001082, 10 bytes -> ok
+ 33319 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 33319 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=49fc00001082
+ 33320 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 33320 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=4dfb0a00108c80004f75747075742038
+ 33320 sa [download] memory write 0x00108C, 10 bytes -> ok
+ 33320 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 33320 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc0000108c
+ 33320 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 33321 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=51fb0a00109600000000000000000000
+ 33321 sa [download] memory write 0x001096, 10 bytes -> ok
+ 33321 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 33321 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=51fc00001096
+ 33321 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 33321 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a0010a020004000400040004000
+ 33322 sa [download] memory write 0x0010A0, 10 bytes -> ok
+ 33322 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 33322 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc000010a0
+ 33322 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 33322 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a0010aa40004000400040004000
+ 33323 sa [download] memory write 0x0010AA, 10 bytes -> ok
+ 33323 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 33323 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc000010aa
+ 33323 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a0010b440004000400040004000
+ 33324 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 33324 sa [download] memory write 0x0010B4, 10 bytes -> ok
+ 33324 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 33324 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc000010b4
+ 33325 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 33325 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a0010be40004000400040004000
+ 33325 sa [download] memory write 0x0010BE, 10 bytes -> ok
+ 33325 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 33325 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc000010be
+ 33325 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 33325 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a0010c840004000400040004000
+ 33325 sa [download] memory write 0x0010C8, 10 bytes -> ok
+ 33325 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 33325 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc000010c8
+ 33326 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 33326 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a0010d240004000400040004000
+ 33326 sa [download] memory write 0x0010D2, 10 bytes -> ok
+ 33326 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 33326 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc000010d2
+ 33326 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 33326 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb050010dc4000400040
+ 33326 sa [download] memory write 0x0010DC, 5 bytes -> ok
+ 33327 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 33327 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc000010dc
+ 33327 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 33327 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=73d70405100102
+ 33327 sa [download] load event LOAD_COMPLETED for application -> Loaded
+ 33335 sa [download] application started; parameter memory 80004f757470757420310000000000000000000080004f757470757420320000000000000000000080004f757470757420330000000000000000000080004f757470757420340000000000000000000080004f757470757420350000000000000000000080004f757470757420360000000000000000000080004f757470757420370000000000000000000080004f75747075742038000000000000000000002000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040 -> Out1Enable=1, Out1Name=Output 1, Out1Logic=0, Out2Enable=1, Out2Name=Output 2, Out2Logic=0, Out3Enable=1, Out3Name=Output 3, Out3Logic=0, Out4Enable=1, Out4Name=Output 4, Out4Logic=0, Out5Enable=1, Out5Name=Output 5, Out5Logic=0, Out6Enable=1, Out6Name=Output 6, Out6Logic=0, Out7Enable=1, Out7Name=Output 7, Out7Logic=0, Out8Enable=1, Out8Name=Output 8, Out8Logic=0, StartupState=0, SendStatus=1, Out1Scene1=0, Out1Scene1Value=1, Out1Scene2=0, Out1Scene2Value=1, Out1Scene3=0, Out1Scene3Value=1, Out1Scene4=0, Out1Scene4Value=1, Out2Scene1=0, Out2Scene1Value=1, Out2Scene2=0, Out2Scene2Value=1, Out2Scene3=0, Out2Scene3Value=1, Out2Scene4=0, Out2Scene4Value=1, Out3Scene1=0, Out3Scene1Value=1, Out3Scene2=0, Out3Scene2Value=1, Out3Scene3=0, Out3Scene3Value=1, Out3Scene4=0, Out3Scene4Value=1, Out4Scene1=0, Out4Scene1Value=1, Out4Scene2=0, Out4Scene2Value=1, Out4Scene3=0, Out4Scene3Value=1, Out4Scene4=0, Out4Scene4Value=1, Out5Scene1=0, Out5Scene1Value=1, Out5Scene2=0, Out5Scene2Value=1, Out5Scene3=0, Out5Scene3Value=1, Out5Scene4=0, Out5Scene4Value=1, Out6Scene1=0, Out6Scene1Value=1, Out6Scene2=0, Out6Scene2Value=1, Out6Scene3=0, Out6Scene3Value=1, Out6Scene4=0, Out6Scene4Value=1, Out7Scene1=0, Out7Scene1Value=1, Out7Scene2=0, Out7Scene2Value=1, Out7Scene3=0, Out7Scene3Value=1, Out7Scene4=0, Out7Scene4Value=1, Out8Scene1=0, Out8Scene1Value=1, Out8Scene2=0, Out8Scene2Value=1, Out8Scene3=0, Out8Scene3Value=1, Out8Scene4=0, Out8Scene4Value=1
+ 33335 sa [relay] application started, StartupState=off
+ 33337 sa [tx] object 9 (Out1Status) not sent: no group address associated
+ 33338 sa [tx] object 10 (Out2Status) not sent: no group address associated
+ 33338 sa [tx] object 11 (Out3Status) not sent: no group address associated
+ 33338 sa [tx] object 12 (Out4Status) not sent: no group address associated
+ 33338 sa [tx] object 13 (Out5Status) not sent: no group address associated
+ 33338 sa [tx] object 14 (Out6Status) not sent: no group address associated
+ 33338 sa [tx] object 15 (Out7Status) not sent: no group address associated
+ 33338 sa [tx] object 16 (Out8Status) not sent: no group address associated
+ 33339 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+Dec 03, 2026 9:06:56 AM io.calimero.device.ManagementServiceNotifier send
+WARNING: 1.1.2->0.2.255 A_MemoryExtended.write-response 01 fc 00 00 10 a0: not the owner of destination 0.2.255 (TL 15.15.255) Destroyed, destination 0.2.255 (TL 15.15.255) Destroyed
+ 33339 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=73d60405100101
+ 33339 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 33339 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=77d5041b1001
+ 33340 sa [download] read MCB_TABLE obj 4 -> 000000e100ffc7f8
+ 33341 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 33341 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=77d6041b1001000000e100ffc7f8
+ 33341 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 33341 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7bd70305100104
+ 33341 sa [download] load event UNLOAD for group object table
+ 33342 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 33342 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7bd60305100100
+ 33342 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 33342 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7fd70305100101
+ 33342 sa [download] load event START_LOADING for group object table (obj 3)
+ 33342 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 33342 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7fd60305100102
+ 33343 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 33343 sa [download] load event ADDITIONAL_LOAD_CONTROLS for group object table: 030b000000140100
+ 33343 sa [download] relative allocation obj 3: 20 bytes at 0x0C00 (initialised)
+ 33343 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d703051001030b000000140100
+ 33343 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60305100102
+ 33344 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 33344 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 33345 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=47d503071001
+ 33345 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 33345 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60307100100000c00
+ 33345 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 33345 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=49fb0a000c0000091700000000000000
+ 33345 sa [download] memory write 0x000C00, 10 bytes -> ok
+ 33346 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 33346 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=49fc00000c00
+ 33346 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 33346 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=4dfb0a000c0a00000000000000004f00
+ 33346 sa [download] memory write 0x000C0A, 10 bytes -> ok
+ 33347 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 33347 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc00000c0a
+ 33347 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 33347 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=53d70305100102
+ 33347 sa [download] load event LOAD_COMPLETED for group object table -> Loaded
+ 33348 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 33348 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60305100101
+ 33348 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 33348 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=57d5031b1001
+ 33348 sa [download] read MCB_TABLE obj 3 -> 0000001400ffce4d
+ 33349 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 33349 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=57d6031b10010000001400ffce4d
+ 33349 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 33349 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=5bd70105100104
+ 33349 sa [download] load event UNLOAD for address table
+ 33349 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 33349 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=5bd60105100100
+ 33349 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 33349 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=5fd70105100101
+ 33350 sa [download] load event START_LOADING for address table (obj 1)
+ 33350 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 33350 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=5fd60105100102
+ 33350 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 33350 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=63d701051001030b000000060100
+ 33350 sa [download] load event ADDITIONAL_LOAD_CONTROLS for address table: 030b000000060100
+ 33350 sa [download] relative allocation obj 1: 6 bytes at 0x0400 (initialised)
+ 33350 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 33350 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=63d60105100102
+ 33350 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 33351 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=67d501071001
+ 33351 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 33351 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=67d60107100100000400
+ 33351 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 33351 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb06000400000208010802
+ 33351 sa [download] memory write 0x000400, 6 bytes -> ok
+ 33352 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 33352 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00000400
+ 33352 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 33352 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=6fd70105100102
+ 33352 sa [download] load event LOAD_COMPLETED for address table -> Loaded
+ 33352 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 33352 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=6fd60105100101
+ 33353 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 33353 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=73d5011b1001
+ 33353 sa [download] read MCB_TABLE obj 1 -> 0000000600ff6ea5
+ 33353 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 33353 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=73d6011b10010000000600ff6ea5
+ 33353 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 33353 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=77d70205100104
+ 33353 sa [download] load event UNLOAD for association table
+ 33353 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 33354 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=77d60205100100
+ 33354 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 33354 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7bd70205100101
+ 33354 sa [download] load event START_LOADING for association table (obj 2)
+ 33354 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7bd60205100102
+ 33354 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 33354 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 33354 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7fd702051001030b0000000a0100
+ 33355 sa [download] load event ADDITIONAL_LOAD_CONTROLS for association table: 030b0000000a0100
+ 33355 sa [download] relative allocation obj 2: 10 bytes at 0x0800 (initialised)
+ 33355 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 33355 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7fd60205100102
+ 33355 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 33355 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=43d502071001
+ 33356 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 33356 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60207100100000800
+ 33356 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 33356 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=45fb0a00080000020001000100020009
+ 33356 sa [download] memory write 0x000800, 10 bytes -> ok
+ 33356 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 33356 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00000800
+ 33357 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 33357 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd70205100102
+ 33357 sa [download] load event LOAD_COMPLETED for association table -> Loaded
+ 33357 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 33360 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 33360 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 33360 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 33360 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60205100101
+ 33361 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 33361 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd5021b1001
+ 33361 sa [download] read MCB_TABLE obj 2 -> 0000000a00ffafe7
+ 33361 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 33361 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd6021b10010000000a00ffafe7
+ 33362 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 33362 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d5040d1001
+ 33362 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 33362 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d6040d10010000000000
+ 33362 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 33362 BUS device -> bus   0.2.255   -> 1.1.2     A_Restart                    tpdu=5780
+ 33362 sa [mgmt] A_Restart (basic restart)
+ 33431 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 33432 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 33432 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 33433 sa [download] application started; parameter memory 80004f757470757420310000000000000000000080004f757470757420320000000000000000000080004f757470757420330000000000000000000080004f757470757420340000000000000000000080004f757470757420350000000000000000000080004f757470757420360000000000000000000080004f757470757420370000000000000000000080004f75747075742038000000000000000000002000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040 -> Out1Enable=1, Out1Name=Output 1, Out1Logic=0, Out2Enable=1, Out2Name=Output 2, Out2Logic=0, Out3Enable=1, Out3Name=Output 3, Out3Logic=0, Out4Enable=1, Out4Name=Output 4, Out4Logic=0, Out5Enable=1, Out5Name=Output 5, Out5Logic=0, Out6Enable=1, Out6Name=Output 6, Out6Logic=0, Out7Enable=1, Out7Name=Output 7, Out7Logic=0, Out8Enable=1, Out8Name=Output 8, Out8Logic=0, StartupState=0, SendStatus=1, Out1Scene1=0, Out1Scene1Value=1, Out1Scene2=0, Out1Scene2Value=1, Out1Scene3=0, Out1Scene3Value=1, Out1Scene4=0, Out1Scene4Value=1, Out2Scene1=0, Out2Scene1Value=1, Out2Scene2=0, Out2Scene2Value=1, Out2Scene3=0, Out2Scene3Value=1, Out2Scene4=0, Out2Scene4Value=1, Out3Scene1=0, Out3Scene1Value=1, Out3Scene2=0, Out3Scene2Value=1, Out3Scene3=0, Out3Scene3Value=1, Out3Scene4=0, Out3Scene4Value=1, Out4Scene1=0, Out4Scene1Value=1, Out4Scene2=0, Out4Scene2Value=1, Out4Scene3=0, Out4Scene3Value=1, Out4Scene4=0, Out4Scene4Value=1, Out5Scene1=0, Out5Scene1Value=1, Out5Scene2=0, Out5Scene2Value=1, Out5Scene3=0, Out5Scene3Value=1, Out5Scene4=0, Out5Scene4Value=1, Out6Scene1=0, Out6Scene1Value=1, Out6Scene2=0, Out6Scene2Value=1, Out6Scene3=0, Out6Scene3Value=1, Out6Scene4=0, Out6Scene4Value=1, Out7Scene1=0, Out7Scene1Value=1, Out7Scene2=0, Out7Scene2Value=1, Out7Scene3=0, Out7Scene3Value=1, Out7Scene4=0, Out7Scene4Value=1, Out8Scene1=0, Out8Scene1Value=1, Out8Scene2=0, Out8Scene2Value=1, Out8Scene3=0, Out8Scene3Value=1, Out8Scene4=0, Out8Scene4Value=1
+ 33433 sa [relay] application started, StartupState=off
+ 33434 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [00]: ignored, no application program loaded
+ 33434 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0080
+ 33439 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 0 (object 9 Out1Status)
+ 33439 sa [tx] object 10 (Out2Status) not sent: no group address associated
+ 33439 sa [tx] object 11 (Out3Status) not sent: no group address associated
+ 33440 sa [tx] object 12 (Out4Status) not sent: no group address associated
+ 33440 sa [tx] object 13 (Out5Status) not sent: no group address associated
+ 33440 sa [tx] object 14 (Out6Status) not sent: no group address associated
+ 33440 sa [tx] object 15 (Out7Status) not sent: no group address associated
+ 33440 sa [tx] object 16 (Out8Status) not sent: no group address associated
+ 39373 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 39373 BUS device -> bus   1.1.2     -> 0.2.255   T_Disconnect                 tpdu=81
+ 39374 BUS device -> bus   0.2.255   -> 1.1.1     T_Connect                    tpdu=80
+ 39374 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c2
+ 39374 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=43d70405100104
+ 39374 pb [download] load event UNLOAD for application
+ 39374 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c2
+ 39374 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=43d60405100100
+ 39374 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c6
+ 39374 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=47d70405100101
+ 39374 pb [download] load event START_LOADING for application (obj 4)
+ 39375 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c6
+ 39375 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=47d60405100102
+ 39375 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ca
+ 39375 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=4bd704051001030b000000500100
+ 39375 pb [download] load event ADDITIONAL_LOAD_CONTROLS for application: 030b000000500100
+ 39375 pb [download] relative allocation obj 4: 80 bytes at 0x1000 (initialised)
+ 39375 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ca
+ 39375 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=4bd60405100102
+ 39375 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ce
+ 39375 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=4fd504071001
+ 39376 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ce
+ 39376 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=4fd60407100100001000
+ 39376 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d2
+ 39376 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=53d500591001
+ 39376 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=d2
+ 39376 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=53d60059100100000000000000005d5e
+ 39376 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d6
+ 39376 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=55fb0a00100094894b65792031000000
+ 39376 pb [download] memory write 0x001000, 10 bytes -> ok
+ 39376 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=d6
+ 39376 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc00001000
+ 39377 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=da
+ 39377 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=59fb0a00100a00000000000000000190
+ 39377 pb [download] memory write 0x00100A, 10 bytes -> ok
+ 39377 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=da
+ 39377 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc0000100a
+ 39377 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=de
+ 39377 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=5dfb0a00101494894b65792032000000
+ 39377 pb [download] memory write 0x001014, 10 bytes -> ok
+ 39377 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=de
+ 39377 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc00001014
+ 39377 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=e2
+ 39377 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=61fb0a00101e00000000000000000190
+ 39377 pb [download] memory write 0x00101E, 10 bytes -> ok
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=e2
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc0000101e
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=e6
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=65fb0a00102894894b65792033000000
+ 39378 pb [download] memory write 0x001028, 10 bytes -> ok
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=e6
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc00001028
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ea
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=69fb0a00103200000000000000000190
+ 39378 pb [download] memory write 0x001032, 10 bytes -> ok
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ea
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00001032
+ 39378 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ee
+ 39378 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=6dfb0a00103c94894b65792034000000
+ 39378 pb [download] memory write 0x00103C, 10 bytes -> ok
+ 39379 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ee
+ 39379 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc0000103c
+ 39379 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=f2
+ 39379 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000190
+ 39379 pb [download] memory write 0x001046, 10 bytes -> ok
+ 39379 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=f2
+ 39379 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=71fc00001046
+ 39379 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=f6
+ 39379 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=77d70405100102
+ 39379 pb [download] load event LOAD_COMPLETED for application -> Loaded
+ 39380 pb [download] application started; parameter memory 94894b657920310000000000000000000000019094894b657920320000000000000000000000019094894b657920330000000000000000000000019094894b6579203400000000000000000000000190 -> Key1Enable=1, Key1Name=Key 1, Key1Function=0, Key1SwitchMode=2, Key1FollowStatus=1, Key2Enable=1, Key2Name=Key 2, Key2Function=0, Key2SwitchMode=2, Key2FollowStatus=1, Key3Enable=1, Key3Name=Key 3, Key3Function=0, Key3SwitchMode=2, Key3FollowStatus=1, Key4Enable=1, Key4Name=Key 4, Key4Function=0, Key4SwitchMode=2, Key4FollowStatus=1
+ 39380 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=f6
+ 39380 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=77d60405100101
+ 39380 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=fa
+ 39380 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=7bd5041b1001
+ 39380 pb [download] read MCB_TABLE obj 4 -> 0000005000ff1a39
+ 39381 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=fa
+ 39381 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=7bd6041b10010000005000ff1a39
+ 39381 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=fe
+ 39381 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=7fd70305100104
+ 39381 pb [download] load event UNLOAD for group object table
+ 39381 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=fe
+ 39381 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=7fd60305100100
+ 39381 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c2
+ 39381 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=43d70305100101
+ 39381 pb [download] load event START_LOADING for group object table (obj 3)
+ 39381 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c2
+ 39381 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=43d60305100102
+ 39382 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c6
+ 39382 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=47d703051001030b000000060100
+ 39382 pb [download] load event ADDITIONAL_LOAD_CONTROLS for group object table: 030b000000060100
+ 39382 pb [download] relative allocation obj 3: 6 bytes at 0x0C00 (initialised)
+ 39382 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c6
+ 39382 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=47d60305100102
+ 39382 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ca
+ 39382 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=4bd503071001
+ 39382 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ca
+ 39382 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=4bd60307100100000c00
+ 39382 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ce
+ 39383 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=4dfb06000c00000247009700
+ 39383 pb [download] memory write 0x000C00, 6 bytes -> ok
+ 39383 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ce
+ 39383 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc00000c00
+ 39383 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d2
+ 39383 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=53d70305100102
+ 39383 pb [download] load event LOAD_COMPLETED for group object table -> Loaded
+ 39388 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=d2
+ 39388 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=53d60305100101
+ 39388 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d6
+ 39388 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=57d5031b1001
+ 39388 pb [download] read MCB_TABLE obj 3 -> 0000000600ffcb70
+ 39388 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=d6
+ 39388 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=57d6031b10010000000600ffcb70
+ 39388 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=da
+ 39389 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=5bd70105100104
+ 39389 pb [download] load event UNLOAD for address table
+ 39389 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=da
+ 39389 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=5bd60105100100
+ 39389 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=de
+ 39389 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=5fd70105100101
+ 39390 pb [download] load event START_LOADING for address table (obj 1)
+ 39390 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=de
+ 39390 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=5fd60105100102
+ 39390 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=e2
+ 39390 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=63d701051001030b000000060100
+ 39390 pb [download] load event ADDITIONAL_LOAD_CONTROLS for address table: 030b000000060100
+ 39390 pb [download] relative allocation obj 1: 6 bytes at 0x0400 (initialised)
+ 39390 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=e2
+ 39390 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=63d60105100102
+ 39391 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=e6
+ 39391 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=67d501071001
+ 39391 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=e6
+ 39391 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=67d60107100100000400
+ 39391 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ea
+ 39391 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=69fb06000400000208010802
+ 39391 pb [download] memory write 0x000400, 6 bytes -> ok
+ 39391 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ea
+ 39391 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00000400
+ 39391 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ee
+ 39391 pb [download] load event LOAD_COMPLETED for address table -> Loaded
+ 39391 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=6fd70105100102
+ 39392 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ee
+ 39392 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=6fd60105100101
+ 39392 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=f2
+ 39392 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=73d5011b1001
+ 39392 pb [download] read MCB_TABLE obj 1 -> 0000000600ff6ea5
+ 39392 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=f2
+ 39392 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=73d6011b10010000000600ff6ea5
+ 39392 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=f6
+ 39392 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=77d70205100104
+ 39392 pb [download] load event UNLOAD for association table
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=f6
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=77d60205100100
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=fa
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=7bd70205100101
+ 39393 pb [download] load event START_LOADING for association table (obj 2)
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=fa
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=7bd60205100102
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=fe
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=7fd702051001030b0000000a0100
+ 39393 pb [download] load event ADDITIONAL_LOAD_CONTROLS for association table: 030b0000000a0100
+ 39393 pb [download] relative allocation obj 2: 10 bytes at 0x0800 (initialised)
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=fe
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=7fd60205100102
+ 39393 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c2
+ 39393 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=43d502071001
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c2
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=43d60207100100000800
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=c6
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     A_MemoryExtended.write       tpdu=45fb0a00080000020001000100020002
+ 39394 pb [download] memory write 0x000800, 10 bytes -> ok
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=c6
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00000800
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ca
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.write             tpdu=4bd70205100102
+ 39394 pb [download] load event LOAD_COMPLETED for association table -> Loaded
+ 39394 pb [config] tables loaded: 2 group address(es), 2 association(s), 2 group object(s)
+ 39394 pb [config]   association: 1/0/1 <-> object 1 (flags 0x47)
+ 39394 pb [config]   association: 1/0/2 <-> object 2 (flags 0x97)
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ca
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=4bd60205100101
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=ce
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=4fd5021b1001
+ 39394 pb [download] read MCB_TABLE obj 2 -> 0000000a00ff1e8c
+ 39394 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=ce
+ 39394 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=4fd6021b10010000000a00ff1e8c
+ 39395 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d2
+ 39395 BUS device -> bus   0.2.255   -> 1.1.1     A_Property.read              tpdu=53d5040d1001
+ 39395 BUS device -> bus   0.2.255   -> 1.1.1     T_ACK                        tpdu=d2
+ 39395 BUS device -> bus   1.1.1     -> 0.2.255   A_Property.response          tpdu=53d6040d10010000000000
+ 39395 BUS device -> bus   1.1.1     -> 0.2.255   T_ACK                        tpdu=d6
+ 39395 BUS device -> bus   0.2.255   -> 1.1.1     A_Restart                    tpdu=5780
+ 39395 pb [mgmt] A_Restart (basic restart)
+ 39396 pb [config] tables loaded: 2 group address(es), 2 association(s), 2 group object(s)
+ 39396 pb [config]   association: 1/0/1 <-> object 1 (flags 0x47)
+ 39396 pb [config]   association: 1/0/2 <-> object 2 (flags 0x97)
+ 39397 pb [download] application started; parameter memory 94894b657920310000000000000000000000019094894b657920320000000000000000000000019094894b657920330000000000000000000000019094894b6579203400000000000000000000000190 -> Key1Enable=1, Key1Name=Key 1, Key1Function=0, Key1SwitchMode=2, Key1FollowStatus=1, Key2Enable=1, Key2Name=Key 2, Key2Function=0, Key2SwitchMode=2, Key2FollowStatus=1, Key3Enable=1, Key3Name=Key 3, Key3Function=0, Key3SwitchMode=2, Key3FollowStatus=1, Key4Enable=1, Key4Name=Key 4, Key4Function=0, Key4SwitchMode=2, Key4FollowStatus=1
+ 45408 BUS device -> bus   0.2.255   -> 1.1.1     T_Disconnect                 tpdu=81
+ 45408 BUS device -> bus   1.1.1     -> 0.2.255   T_Disconnect                 tpdu=81
+ 45410 pb [button] key 1 (Key 1) pressed, SwitchMode=alternating (current off) -> sending ON
+ 45411 sa [rx] GroupValueWrite 1.1.1 -> 1/0/1 [01]: -> object 1 (Out1Switch)
+ 45414 sa [relay] output 1 (Output 1): Switch=ON, parameter Out1Logic=normal -> relay closed
+ 45414 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [01]: -> object 2 (Key1Status)
+ 45414 pb [button] key 1: status received -> on
+ 45414 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0081
+ 45415 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 1 (object 9 Out1Status)
+ 45415 BUS device -> bus   1.1.1     -> 1/0/1     GroupValueWrite              tpdu=0081
+ 45415 pb [tx] GroupValueWrite 1.1.1 -> 1/0/1 value 1 (object 1 Key1Switch)
+ 45416 pb [button] key 1 (Key 1) pressed, SwitchMode=alternating (current on) -> sending OFF
+ 45416 sa [rx] GroupValueWrite 1.1.1 -> 1/0/1 [00]: -> object 1 (Out1Switch)
+ 45416 sa [relay] output 1 (Output 1): Switch=OFF, parameter Out1Logic=normal -> relay open
+ 45416 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [00]: -> object 2 (Key1Status)
+ 45416 pb [button] key 1: status received -> off
+ 45416 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0080
+ 45416 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 0 (object 9 Out1Status)
+ 45416 BUS device -> bus   1.1.1     -> 1/0/1     GroupValueWrite              tpdu=0080
+ 45416 pb [tx] GroupValueWrite 1.1.1 -> 1/0/1 value 0 (object 1 Key1Switch)
+ 45417 pb [button] key 1 (Key 1) pressed, SwitchMode=alternating (current off) -> sending ON
+ 45417 sa [rx] GroupValueWrite 1.1.1 -> 1/0/1 [01]: -> object 1 (Out1Switch)
+ 45417 sa [relay] output 1 (Output 1): Switch=ON, parameter Out1Logic=normal -> relay closed
+ 45417 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [01]: -> object 2 (Key1Status)
+ 45417 pb [button] key 1: status received -> on
+ 45417 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0081
+ 45417 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 1 (object 9 Out1Status)
+ 45417 BUS device -> bus   1.1.1     -> 1/0/1     GroupValueWrite              tpdu=0081
+ 45417 pb [tx] GroupValueWrite 1.1.1 -> 1/0/1 value 1 (object 1 Key1Switch)
+ 45720 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 45720 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 45720 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d70405100104
+ 45720 sa [download] load event UNLOAD for application
+ 45721 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 45721 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60405100100
+ 45721 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 45721 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=47d70405100101
+ 45721 sa [download] load event START_LOADING for application (obj 4)
+ 45721 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 45721 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60405100102
+ 45721 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 45721 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd704051001030b000000e10100
+ 45722 sa [download] load event ADDITIONAL_LOAD_CONTROLS for application: 030b000000e10100
+ 45722 sa [download] relative allocation obj 4: 225 bytes at 0x1000 (initialised)
+ 45722 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 45722 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60405100102
+ 45722 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 45722 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd504071001
+ 45722 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 45722 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd60407100100001000
+ 45722 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 45722 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d500591001
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60059100100000000000000005d5e
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a001000c0004f75747075742031
+ 45723 sa [download] memory write 0x001000, 10 bytes -> ok
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc00001000
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a00100a00000000000000000000
+ 45723 sa [download] memory write 0x00100A, 10 bytes -> ok
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc0000100a
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a00101480004f75747075742032
+ 45723 sa [download] memory write 0x001014, 10 bytes -> ok
+ 45723 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 45723 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc00001014
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a00101e00000000000000000000
+ 45724 sa [download] memory write 0x00101E, 10 bytes -> ok
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc0000101e
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a00102880004f75747075742033
+ 45724 sa [download] memory write 0x001028, 10 bytes -> ok
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc00001028
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a00103200000000000000000000
+ 45724 sa [download] memory write 0x001032, 10 bytes -> ok
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00001032
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb0a00103c80004f75747075742034
+ 45724 sa [download] memory write 0x00103C, 10 bytes -> ok
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc0000103c
+ 45724 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 45724 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000000
+ 45725 sa [download] memory write 0x001046, 10 bytes -> ok
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=71fc00001046
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=75fb0a00105080004f75747075742035
+ 45725 sa [download] memory write 0x001050, 10 bytes -> ok
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=75fc00001050
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=79fb0a00105a00000000000000000000
+ 45725 sa [download] memory write 0x00105A, 10 bytes -> ok
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=79fc0000105a
+ 45725 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 45725 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=7dfb0a00106480004f75747075742036
+ 45726 sa [download] memory write 0x001064, 10 bytes -> ok
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=7dfc00001064
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=41fb0a00106e00000000000000000000
+ 45726 sa [download] memory write 0x00106E, 10 bytes -> ok
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=41fc0000106e
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=45fb0a00107880004f75747075742037
+ 45726 sa [download] memory write 0x001078, 10 bytes -> ok
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00001078
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=49fb0a00108200000000000000000000
+ 45726 sa [download] memory write 0x001082, 10 bytes -> ok
+ 45726 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=49fc00001082
+ 45726 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=4dfb0a00108c80004f75747075742038
+ 45727 sa [download] memory write 0x00108C, 10 bytes -> ok
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc0000108c
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=51fb0a00109600000000000000000000
+ 45727 sa [download] memory write 0x001096, 10 bytes -> ok
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=51fc00001096
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a0010a020004000400040004000
+ 45727 sa [download] memory write 0x0010A0, 10 bytes -> ok
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc000010a0
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a0010aa40004000400040004000
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 45727 sa [download] memory write 0x0010AA, 10 bytes -> ok
+ 45727 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc000010aa
+ 45727 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a0010b440004000400040004000
+ 45728 sa [download] memory write 0x0010B4, 10 bytes -> ok
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 45728 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc000010b4
+ 45728 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a0010be40004000400040004000
+ 45728 sa [download] memory write 0x0010BE, 10 bytes -> ok
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 45728 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc000010be
+ 45728 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a0010c840004000400040004000
+ 45728 sa [download] memory write 0x0010C8, 10 bytes -> ok
+ 45728 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 45728 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc000010c8
+ 45729 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 45729 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a0010d240004000400040004000
+ 45729 sa [download] memory write 0x0010D2, 10 bytes -> ok
+ 45729 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 45729 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc000010d2
+ 45729 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 45729 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb050010dc4000400040
+ 45729 sa [download] memory write 0x0010DC, 5 bytes -> ok
+ 45729 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 45729 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc000010dc
+ 45729 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 45729 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=73d70405100102
+ 45729 sa [download] load event LOAD_COMPLETED for application -> Loaded
+ 45729 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 45729 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 45729 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 45730 sa [download] application started; parameter memory c0004f757470757420310000000000000000000080004f757470757420320000000000000000000080004f757470757420330000000000000000000080004f757470757420340000000000000000000080004f757470757420350000000000000000000080004f757470757420360000000000000000000080004f757470757420370000000000000000000080004f75747075742038000000000000000000002000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040 -> Out1Enable=1, Out1Name=Output 1, Out1Logic=1, Out2Enable=1, Out2Name=Output 2, Out2Logic=0, Out3Enable=1, Out3Name=Output 3, Out3Logic=0, Out4Enable=1, Out4Name=Output 4, Out4Logic=0, Out5Enable=1, Out5Name=Output 5, Out5Logic=0, Out6Enable=1, Out6Name=Output 6, Out6Logic=0, Out7Enable=1, Out7Name=Output 7, Out7Logic=0, Out8Enable=1, Out8Name=Output 8, Out8Logic=0, StartupState=0, SendStatus=1, Out1Scene1=0, Out1Scene1Value=1, Out1Scene2=0, Out1Scene2Value=1, Out1Scene3=0, Out1Scene3Value=1, Out1Scene4=0, Out1Scene4Value=1, Out2Scene1=0, Out2Scene1Value=1, Out2Scene2=0, Out2Scene2Value=1, Out2Scene3=0, Out2Scene3Value=1, Out2Scene4=0, Out2Scene4Value=1, Out3Scene1=0, Out3Scene1Value=1, Out3Scene2=0, Out3Scene2Value=1, Out3Scene3=0, Out3Scene3Value=1, Out3Scene4=0, Out3Scene4Value=1, Out4Scene1=0, Out4Scene1Value=1, Out4Scene2=0, Out4Scene2Value=1, Out4Scene3=0, Out4Scene3Value=1, Out4Scene4=0, Out4Scene4Value=1, Out5Scene1=0, Out5Scene1Value=1, Out5Scene2=0, Out5Scene2Value=1, Out5Scene3=0, Out5Scene3Value=1, Out5Scene4=0, Out5Scene4Value=1, Out6Scene1=0, Out6Scene1Value=1, Out6Scene2=0, Out6Scene2Value=1, Out6Scene3=0, Out6Scene3Value=1, Out6Scene4=0, Out6Scene4Value=1, Out7Scene1=0, Out7Scene1Value=1, Out7Scene2=0, Out7Scene2Value=1, Out7Scene3=0, Out7Scene3Value=1, Out7Scene4=0, Out7Scene4Value=1, Out8Scene1=0, Out8Scene1Value=1, Out8Scene2=0, Out8Scene2Value=1, Out8Scene3=0, Out8Scene3Value=1, Out8Scene4=0, Out8Scene4Value=1
+ 45730 sa [relay] application started, StartupState=off
+ 45731 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [00]: -> object 2 (Key1Status)
+ 45731 pb [button] key 1: status received -> off
+ 45731 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0080
+ 45731 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 0 (object 9 Out1Status)
+ 45731 sa [tx] object 10 (Out2Status) not sent: no group address associated
+ 45731 sa [tx] object 11 (Out3Status) not sent: no group address associated
+ 45731 sa [tx] object 12 (Out4Status) not sent: no group address associated
+ 45731 sa [tx] object 13 (Out5Status) not sent: no group address associated
+ 45731 sa [tx] object 14 (Out6Status) not sent: no group address associated
+ 45731 sa [tx] object 15 (Out7Status) not sent: no group address associated
+ 45731 sa [tx] object 16 (Out8Status) not sent: no group address associated
+ 45731 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 45731 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=73d60405100101
+ 45731 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 45731 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=77d5041b1001
+ 45731 sa [download] read MCB_TABLE obj 4 -> 000000e100ff21b9
+ 45731 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 45731 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=77d6041b1001000000e100ff21b9
+ 45731 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 45731 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7bd70305100104
+ 45731 sa [download] load event UNLOAD for group object table
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 45732 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7bd60305100100
+ 45732 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7fd70305100101
+ 45732 sa [download] load event START_LOADING for group object table (obj 3)
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 45732 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7fd60305100102
+ 45732 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d703051001030b000000140100
+ 45732 sa [download] load event ADDITIONAL_LOAD_CONTROLS for group object table: 030b000000140100
+ 45732 sa [download] relative allocation obj 3: 20 bytes at 0x0C00 (initialised)
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 45732 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60305100102
+ 45732 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=47d503071001
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 45733 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60307100100000c00
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 45733 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=49fb0a000c0000091700000000000000
+ 45733 sa [download] memory write 0x000C00, 10 bytes -> ok
+ 45733 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=49fc00000c00
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 45733 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=4dfb0a000c0a00000000000000004f00
+ 45733 sa [download] memory write 0x000C0A, 10 bytes -> ok
+ 45733 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc00000c0a
+ 45733 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 45733 sa [download] load event LOAD_COMPLETED for group object table -> Loaded
+ 45733 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 45734 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 45734 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60305100101
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=53d70305100102
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=57d5031b1001
+ 45734 sa [download] read MCB_TABLE obj 3 -> 0000001400ffce4d
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=57d6031b10010000001400ffce4d
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=5bd70105100104
+ 45734 sa [download] load event UNLOAD for address table
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=5bd60105100100
+ 45734 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 45734 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=5fd70105100101
+ 45735 sa [download] load event START_LOADING for address table (obj 1)
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=5fd60105100102
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=63d701051001030b000000060100
+ 45735 sa [download] load event ADDITIONAL_LOAD_CONTROLS for address table: 030b000000060100
+ 45735 sa [download] relative allocation obj 1: 6 bytes at 0x0400 (initialised)
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=63d60105100102
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=67d501071001
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=67d60107100100000400
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb06000400000208010802
+ 45735 sa [download] memory write 0x000400, 6 bytes -> ok
+ 45735 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 45735 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00000400
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=6fd70105100102
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 45736 sa [download] load event LOAD_COMPLETED for address table -> Loaded
+ 45736 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 45736 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 45736 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=6fd60105100101
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=73d5011b1001
+ 45736 sa [download] read MCB_TABLE obj 1 -> 0000000600ff6ea5
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=73d6011b10010000000600ff6ea5
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=77d70205100104
+ 45736 sa [download] load event UNLOAD for association table
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=77d60205100100
+ 45736 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 45736 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7bd70205100101
+ 45736 sa [download] load event START_LOADING for association table (obj 2)
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7bd60205100102
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=7fd702051001030b0000000a0100
+ 45737 sa [download] load event ADDITIONAL_LOAD_CONTROLS for association table: 030b0000000a0100
+ 45737 sa [download] relative allocation obj 2: 10 bytes at 0x0800 (initialised)
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=7fd60205100102
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=43d502071001
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60207100100000800
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=45fb0a00080000020001000100020009
+ 45737 sa [download] memory write 0x000800, 10 bytes -> ok
+ 45737 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00000800
+ 45737 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd70205100102
+ 45738 sa [download] load event LOAD_COMPLETED for association table -> Loaded
+ 45738 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 45738 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 45738 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60205100101
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd5021b1001
+ 45738 sa [download] read MCB_TABLE obj 2 -> 0000000a00ffafe7
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd6021b10010000000a00ffafe7
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d5040d1001
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d6040d10010000000000
+ 45738 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 45738 BUS device -> bus   0.2.255   -> 1.1.2     A_Restart                    tpdu=5780
+ 45738 sa [mgmt] A_Restart (basic restart)
+ 45739 sa [config] tables loaded: 2 group address(es), 2 association(s), 9 group object(s)
+ 45739 sa [config]   association: 1/0/1 <-> object 1 (flags 0x17)
+ 45739 sa [config]   association: 1/0/2 <-> object 9 (flags 0x4f)
+ 45740 sa [download] application started; parameter memory c0004f757470757420310000000000000000000080004f757470757420320000000000000000000080004f757470757420330000000000000000000080004f757470757420340000000000000000000080004f757470757420350000000000000000000080004f757470757420360000000000000000000080004f757470757420370000000000000000000080004f75747075742038000000000000000000002000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040004000400040 -> Out1Enable=1, Out1Name=Output 1, Out1Logic=1, Out2Enable=1, Out2Name=Output 2, Out2Logic=0, Out3Enable=1, Out3Name=Output 3, Out3Logic=0, Out4Enable=1, Out4Name=Output 4, Out4Logic=0, Out5Enable=1, Out5Name=Output 5, Out5Logic=0, Out6Enable=1, Out6Name=Output 6, Out6Logic=0, Out7Enable=1, Out7Name=Output 7, Out7Logic=0, Out8Enable=1, Out8Name=Output 8, Out8Logic=0, StartupState=0, SendStatus=1, Out1Scene1=0, Out1Scene1Value=1, Out1Scene2=0, Out1Scene2Value=1, Out1Scene3=0, Out1Scene3Value=1, Out1Scene4=0, Out1Scene4Value=1, Out2Scene1=0, Out2Scene1Value=1, Out2Scene2=0, Out2Scene2Value=1, Out2Scene3=0, Out2Scene3Value=1, Out2Scene4=0, Out2Scene4Value=1, Out3Scene1=0, Out3Scene1Value=1, Out3Scene2=0, Out3Scene2Value=1, Out3Scene3=0, Out3Scene3Value=1, Out3Scene4=0, Out3Scene4Value=1, Out4Scene1=0, Out4Scene1Value=1, Out4Scene2=0, Out4Scene2Value=1, Out4Scene3=0, Out4Scene3Value=1, Out4Scene4=0, Out4Scene4Value=1, Out5Scene1=0, Out5Scene1Value=1, Out5Scene2=0, Out5Scene2Value=1, Out5Scene3=0, Out5Scene3Value=1, Out5Scene4=0, Out5Scene4Value=1, Out6Scene1=0, Out6Scene1Value=1, Out6Scene2=0, Out6Scene2Value=1, Out6Scene3=0, Out6Scene3Value=1, Out6Scene4=0, Out6Scene4Value=1, Out7Scene1=0, Out7Scene1Value=1, Out7Scene2=0, Out7Scene2Value=1, Out7Scene3=0, Out7Scene3Value=1, Out7Scene4=0, Out7Scene4Value=1, Out8Scene1=0, Out8Scene1Value=1, Out8Scene2=0, Out8Scene2Value=1, Out8Scene3=0, Out8Scene3Value=1, Out8Scene4=0, Out8Scene4Value=1
+ 45740 sa [relay] application started, StartupState=off
+ 45740 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [00]: -> object 2 (Key1Status)
+ 45740 pb [button] key 1: status received -> off
+ 45740 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0080
+ 45740 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 0 (object 9 Out1Status)
+ 45741 sa [tx] object 10 (Out2Status) not sent: no group address associated
+ 45741 sa [tx] object 11 (Out3Status) not sent: no group address associated
+ 45741 sa [tx] object 12 (Out4Status) not sent: no group address associated
+ 45741 sa [tx] object 13 (Out5Status) not sent: no group address associated
+ 45741 sa [tx] object 14 (Out6Status) not sent: no group address associated
+ 45741 sa [tx] object 15 (Out7Status) not sent: no group address associated
+ 45741 sa [tx] object 16 (Out8Status) not sent: no group address associated
+ 51748 BUS device -> bus   1.1.2     -> 0.2.255   T_Disconnect                 tpdu=81
+ 51748 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 52064 pb [rx] GroupValueWrite 0.2.255 -> 1/0/1 [01]: object 1 (Key1Switch) ignored: write flag off
+ 52064 sa [rx] GroupValueWrite 0.2.255 -> 1/0/1 [01]: -> object 1 (Out1Switch)
+ 52064 sa [relay] output 1 (Output 1): Switch=ON, parameter Out1Logic=inverted -> relay open
+ 52064 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [01]: -> object 2 (Key1Status)
+ 52065 pb [button] key 1: status received -> on
+ 52065 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0081
+ 52065 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 1 (object 9 Out1Status)
+ 52065 BUS device -> bus   0.2.255   -> 1/0/1     GroupValueWrite              tpdu=0081
+ 52065 pb [rx] GroupValueWrite 0.2.255 -> 1/0/1 [00]: object 1 (Key1Switch) ignored: write flag off
+ 52065 sa [rx] GroupValueWrite 0.2.255 -> 1/0/1 [00]: -> object 1 (Out1Switch)
+ 52066 sa [relay] output 1 (Output 1): Switch=OFF, parameter Out1Logic=inverted -> relay closed
+ 52066 pb [rx] GroupValueWrite 1.1.2 -> 1/0/2 [00]: -> object 2 (Key1Status)
+ 52066 pb [button] key 1: status received -> off
+ 52066 BUS device -> bus   1.1.2     -> 1/0/2     GroupValueWrite              tpdu=0080
+ 52066 sa [tx] GroupValueWrite 1.1.2 -> 1/0/2 value 0 (object 9 Out1Status)
+ 52066 BUS device -> bus   0.2.255   -> 1/0/1     GroupValueWrite              tpdu=0080
+ 52067 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 52067 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 52067 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d70405100104
+ 52067 sa [download] load event UNLOAD for application
+ 52067 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 52067 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60405100100
+ 52067 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 52067 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=47d70405100101
+ 52067 sa [download] load event START_LOADING for application (obj 4)
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60405100102
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd704051001030b000000e10100
+ 52068 sa [download] load event ADDITIONAL_LOAD_CONTROLS for application: 030b000000e10100
+ 52068 sa [download] relative allocation obj 4: 225 bytes at 0x1000 (initialised)
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60405100102
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd504071001
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd60407100100001000
+ 52068 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 52068 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d500591001
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60059100100000000000000005d5e
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a00100080004f75747075742031
+ 52069 sa [download] memory write 0x001000, 10 bytes -> ok
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc00001000
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a00100a00000000000000000000
+ 52069 sa [download] memory write 0x00100A, 10 bytes -> ok
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc0000100a
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a00101480004f75747075742032
+ 52069 sa [download] memory write 0x001014, 10 bytes -> ok
+ 52069 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 52069 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc00001014
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a00101e00000000000000000000
+ 52070 sa [download] memory write 0x00101E, 10 bytes -> ok
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc0000101e
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a00102880004f75747075742033
+ 52070 sa [download] memory write 0x001028, 10 bytes -> ok
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc00001028
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a00103200000000000000000000
+ 52070 sa [download] memory write 0x001032, 10 bytes -> ok
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00001032
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb0a00103c80004f75747075742034
+ 52070 sa [download] memory write 0x00103C, 10 bytes -> ok
+ 52070 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 52070 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc0000103c
+ 52071 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000000
+ 55081 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 55082 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000000
+ 55082 sa [download] memory write 0x001046, 10 bytes -> ok
+ 55082 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 55082 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=71fc00001046
+ 55082 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=75fb0a00105080004f75747075742035
+ 55083 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 55083 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 55083 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 55083 sa [download] memory write 0x001050, 10 bytes -> ok
+ 55084 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=01fc00001050
+ 70084 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 70084 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 70084 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d70405100104
+ 70085 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 70085 sa [download] load event UNLOAD for application
+ 70085 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+ 85088 BUS device -> bus   0.2.255   -> 1.1.2     T_Connect                    tpdu=80
+ 85089 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 85089 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=43d70405100104
+ 85089 sa [download] load event UNLOAD for application
+ 85089 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 85089 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=43d60405100100
+ 85089 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 85089 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=47d70405100101
+ 85089 sa [download] load event START_LOADING for application (obj 4)
+ 85089 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 85089 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=47d60405100102
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.write             tpdu=4bd704051001030b000000e10100
+ 85090 sa [download] load event ADDITIONAL_LOAD_CONTROLS for application: 030b000000e10100
+ 85090 sa [download] relative allocation obj 4: 225 bytes at 0x1000 (initialised)
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4bd60405100102
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=4fd504071001
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=4fd60407100100001000
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     A_Property.read              tpdu=53d500591001
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   A_Property.response          tpdu=53d60059100100000000000000005d5e
+ 85090 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 85090 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a00100080004f75747075742031
+ 85090 sa [download] memory write 0x001000, 10 bytes -> ok
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d6
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=55fc00001000
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=da
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=59fb0a00100a00000000000000000000
+ 85091 sa [download] memory write 0x00100A, 10 bytes -> ok
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=da
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=59fc0000100a
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=de
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=5dfb0a00101480004f75747075742032
+ 85091 sa [download] memory write 0x001014, 10 bytes -> ok
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=de
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=5dfc00001014
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e2
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=61fb0a00101e00000000000000000000
+ 85091 sa [download] memory write 0x00101E, 10 bytes -> ok
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e2
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=61fc0000101e
+ 85091 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=e6
+ 85091 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=65fb0a00102880004f75747075742033
+ 85091 sa [download] memory write 0x001028, 10 bytes -> ok
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=e6
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=65fc00001028
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ea
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=69fb0a00103200000000000000000000
+ 85092 sa [download] memory write 0x001032, 10 bytes -> ok
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ea
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=69fc00001032
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ee
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=6dfb0a00103c80004f75747075742034
+ 85092 sa [download] memory write 0x00103C, 10 bytes -> ok
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ee
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=6dfc0000103c
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f2
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=71fb0a00104600000000000000000000
+ 85092 sa [download] memory write 0x001046, 10 bytes -> ok
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f2
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=71fc00001046
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=f6
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=75fb0a00105080004f75747075742035
+ 85092 sa [download] memory write 0x001050, 10 bytes -> ok
+ 85092 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=f6
+ 85092 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=75fc00001050
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fa
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=79fb0a00105a00000000000000000000
+ 85093 sa [download] memory write 0x00105A, 10 bytes -> ok
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fa
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=79fc0000105a
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=fe
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=7dfb0a00106480004f75747075742036
+ 85093 sa [download] memory write 0x001064, 10 bytes -> ok
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=fe
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=7dfc00001064
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c2
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=41fb0a00106e00000000000000000000
+ 85093 sa [download] memory write 0x00106E, 10 bytes -> ok
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c2
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=41fc0000106e
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=c6
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=45fb0a00107880004f75747075742037
+ 85093 sa [download] memory write 0x001078, 10 bytes -> ok
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=c6
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=45fc00001078
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ca
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=49fb0a00108200000000000000000000
+ 85093 sa [download] memory write 0x001082, 10 bytes -> ok
+ 85093 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ca
+ 85093 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=49fc00001082
+ 85094 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=ce
+ 85094 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=4dfb0a00108c80004f75747075742038
+ 85094 sa [download] memory write 0x00108C, 10 bytes -> ok
+ 85094 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=ce
+ 85094 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=4dfc0000108c
+ 85094 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d2
+ 85094 sa [download] memory write 0x001096, 10 bytes -> ok
+ 85094 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=51fb0a00109600000000000000000000
+ 85094 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=51fc00001096
+ 88107 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 88107 BUS device -> bus   1.1.2     -> 0.2.255   A_MemoryExtended.write-response tpdu=51fc00001096
+ 88107 BUS device -> bus   1.1.2     -> 0.2.255   T_ACK                        tpdu=d6
+ 88107 BUS device -> bus   0.2.255   -> 1.1.2     A_MemoryExtended.write       tpdu=55fb0a0010a020004000400040004000
+ 88107 sa [download] memory write 0x0010A0, 10 bytes -> ok
+ 88108 BUS device -> bus   1.1.2     -> 0.2.255   T_Disconnect                 tpdu=81
+ 88108 BUS device -> bus   1.1.2     -> 0.2.255   T_Connect                    tpdu=80
+ 88108 BUS device -> bus   1.1.2     -> 0.2.255   T_Disconnect                 tpdu=81
+ 88108 BUS device -> bus   0.2.255   -> 1.1.2     T_ACK                        tpdu=d2
+ 88108 BUS device -> bus   0.2.255   -> 1.1.2     T_Disconnect                 tpdu=81
+1 FAILED
+exit=0
