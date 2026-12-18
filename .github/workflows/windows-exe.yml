@@ -93,6 +93,14 @@ jobs:
           for ($x = 0; $x -lt $bmp.Width; $x++) { for ($y = 0; $y -lt $bmp.Height; $y++) { $c = $bmp.GetPixel($x, $y); if ($c.A -gt 200) { $r += $c.R; $b += $c.B } } }
           "default icon colour sums: red $r blue $b (penguin expected: red > blue)" | Tee-Object -FilePath dist/iconcheck.log -Append
           if ($b -gt $r) { throw 'the default icon of vKNX.exe is not the penguin' }
+          # vKNX is 64-bit only: the launcher and the WebView2 loader next to it must both be x64 (0x8664), otherwise
+          # the loader cannot be loaded and vKNX wrongly reports a missing WebView2 runtime (issue: BadImageFormatException)
+          function Get-PeMachine([string]$f) { $b = [IO.File]::ReadAllBytes($f); $o = [BitConverter]::ToInt32($b, 0x3C); '0x{0:X4}' -f [BitConverter]::ToUInt16($b, $o + 4) }
+          foreach ($f in 'dist/launcher/vKNX.exe', 'dist/launcher/WebView2Loader.dll') {
+            $m = Get-PeMachine (Resolve-Path $f).Path
+            "$f machine type $m" | Tee-Object -FilePath dist/iconcheck.log -Append
+            if ($m -ne '0x8664') { throw "$f is not x64 (machine type $m)" }
+          }
           Copy-Item dist/launcher/* dist/app -Recurse -Exclude *.pdb
 
       - name: Assemble app folder

@@ -3,6 +3,10 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- vKNX is 64-bit only (bundled 64-bit Java): build the launcher as x64 so it loads the matching x64 WebView2Loader.dll.
+         With AnyCPU the NuGet package ships only the x86 loader, which a 64-bit process cannot load (BadImageFormatException). -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
     <AssemblyName>vKNX</AssemblyName>
     <RootNamespace>VKnx.Launcher</RootNamespace>
     <LangVersion>9.0</LangVersion>

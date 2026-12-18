@@ -143,8 +143,14 @@ namespace VKnx.Launcher
 
         private const string WebView2Setup = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"; // Microsoft's small Evergreen bootstrapper
 
+        /// <summary>The error of the last failed TryInitWebView, so a broken loader (wrong bitness, missing file) is not mistaken for a missing runtime.</summary>
+        private Exception initError;
+
+        private bool LoaderProblem { get { return initError is BadImageFormatException || initError is DllNotFoundException; } }
+
         private async Task<bool> TryInitWebView()
         {
+            initError = null;
             try
             {
                 var userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "vKNX", "webview");
@@ -152,8 +158,9 @@ namespace VKnx.Launcher
                 await web.EnsureCoreWebView2Async(env);
                 return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                initError = ex;
                 return false;
             }
         }
@@ -213,9 +220,11 @@ namespace VKnx.Launcher
                 var ready = false;
                 string why = null;
                 var yes = false;
+                // WebView2Loader.dll cannot be loaded (wrong bitness or missing): installing the runtime would not help, so do not offer it
+                var broken = LoaderProblem;
                 try
                 {
-                    yes = MessageBox.Show(this, "vKNX needs the free Microsoft WebView2 Runtime to show its own window.\n\nInstall it now? It is a small download from Microsoft and takes about a minute. Windows may ask for permission.",
+                    if (!broken) yes = MessageBox.Show(this, "vKNX needs the free Microsoft WebView2 Runtime to show its own window.\n\nInstall it now? It is a small download from Microsoft and takes about a minute. Windows may ask for permission.",
                         "vKNX", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
                 }
                 catch { }
@@ -236,6 +245,12 @@ namespace VKnx.Launcher
                 if (!ready)
                 {
                     try { Process.Start(Url); } catch { }
+                    if (broken)
+                    {
+                        status.Text = "vKNX could not load its window component (WebView2Loader.dll), so vKNX was opened in your browser.\n\nClose this window to stop vKNX.\n\n" + Url
+                            + "\n\nPlease report this at github.com/MrDahl/vKNX/issues and include this text:\n" + initError.GetType().Name + ": " + initError.Message;
+                        return;
+                    }
                     status.Text = "WebView2 is missing on this PC, so vKNX was opened in your browser.\n\nClose this window to stop vKNX.\n\n" + Url
                         + (why != null ? "\n\nThe automatic install did not work: " + why + "." : "")
                         + "\n\nFor the vKNX window, install the free Microsoft WebView2 Runtime (a small setup program, not the .cab files):\n" + WebView2Setup;
