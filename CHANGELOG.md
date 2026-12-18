@@ -5,6 +5,8 @@ The text under each version is also shown as the release notes on GitHub and in 
 
 ## [Unreleased]
 
+## [0.17.5] - 2026-12-18
+
 ### Fixed
 - On 64-bit Windows vKNX.exe reported "WebView2 Runtime missing" although WebView2 was installed: the launcher was built for AnyCPU and ran as 64-bit, but the installer only contained the 32-bit `WebView2Loader.dll` (BadImageFormatException). The launcher is now built as x64, so the matching x64 loader is shipped, and the build fails if either file is not x64. If the loader cannot be loaded, vKNX now says so and shows the error instead of offering a pointless WebView2 install.
 
