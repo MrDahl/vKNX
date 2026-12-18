@@ -1,0 +1,4 @@
+launcher icon groups: 2
+default icon colour sums: red 68187 blue 57135 (penguin expected: red > blue)
+dist/launcher/vKNX.exe machine type 0x8664
+dist/launcher/WebView2Loader.dll machine type 0x8664
